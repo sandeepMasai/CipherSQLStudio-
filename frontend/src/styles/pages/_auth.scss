@@ -1,0 +1,103 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: $space-lg;
+}
+
+.auth-card {
+  @include card;
+  width: 100%;
+  max-width: 22rem;
+
+  &__title {
+    margin: 0 0 $space-xs;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  &__subtitle {
+    margin: 0 0 $space-lg;
+    color: $color-text-muted;
+    font-size: $text-sm;
+  }
+
+  &__footer {
+    margin: $space-lg 0 0;
+    font-size: $text-sm;
+    color: $color-text-muted;
+    text-align: center;
+
+    a {
+      color: $color-accent;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.auth-form {
+  &__error {
+    margin: 0 0 $space-md;
+    padding: $space-sm $space-md;
+    background: rgba($color-error, 0.15);
+    color: $color-error;
+    border-radius: $radius-sm;
+    font-size: $text-sm;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: $space-md;
+    font-size: $text-sm;
+    font-weight: 500;
+  }
+
+  &__input {
+    display: block;
+    width: 100%;
+    margin-top: $space-xs;
+    padding: $space-sm $space-md;
+    font-size: $text-base;
+    color: $color-text;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+
+    &:focus {
+      outline: none;
+      border-color: $color-accent;
+    }
+  }
+
+  &__submit {
+    @include touch-target;
+    width: 100%;
+    margin-top: $space-md;
+    padding: $space-sm $space-lg;
+    font-size: $text-base;
+    font-weight: 500;
+    color: #fff;
+    background: $color-accent;
+    border: none;
+    border-radius: $radius-md;
+    cursor: pointer;
+    transition: filter 0.15s;
+
+    &:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@use '../variables' as *;
+
+.sql-editor {
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  min-height: 220px;
+
+  &__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    color: $color-text-muted;
+  }
+}

@@ -1,0 +1,63 @@
+@use '../variables' as *;
+
+.sample-data {
+  &__empty,
+  &__error {
+    margin: 0;
+    color: $color-text-muted;
+    font-size: $text-sm;
+  }
+
+  &__error {
+    color: $color-error;
+  }
+
+  &__table {
+    margin-bottom: $space-lg;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__table-name {
+    margin: 0 0 $space-sm;
+    font-size: $text-base;
+    font-weight: 600;
+  }
+
+  &__schema {
+    margin: 0 0 $space-sm;
+    font-size: $text-sm;
+    color: $color-text-muted;
+    font-family: monospace;
+    word-break: break-word;
+  }
+
+  &__preview-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__preview {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $text-sm;
+
+    th,
+    td {
+      padding: $space-xs $space-sm;
+      text-align: left;
+      border: 1px solid $color-border;
+    }
+
+    th {
+      background: $color-surface-alt;
+      font-weight: 500;
+    }
+
+    td {
+      font-family: monospace;
+    }
+  }
+}

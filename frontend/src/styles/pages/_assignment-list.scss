@@ -1,0 +1,118 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.assignment-list {
+  max-width: 56rem;
+  margin: 0 auto;
+
+  &--loading,
+  &--error {
+    text-align: center;
+    padding: $space-xl;
+  }
+
+  &__heading {
+    margin: 0 0 $space-sm;
+    font-size: $text-lg;
+    font-weight: 600;
+
+    @include respond-to('sm') {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__subtitle {
+    margin: 0 0 $space-lg;
+    color: $color-text-muted;
+    font-size: $text-sm;
+  }
+
+  &__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: $space-md;
+
+    @include respond-to('sm') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__item {
+    margin: 0;
+  }
+
+  &__message {
+    margin: 0;
+    color: $color-text-muted;
+
+    &--error {
+      color: $color-error;
+    }
+  }
+}
+
+.assignment-card {
+  @include card;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, background 0.15s;
+  min-height: 100%;
+
+  &:hover,
+  &:focus {
+    border-color: $color-accent;
+    background: $color-surface-alt;
+    outline: none;
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: $space-xs $space-sm;
+    border-radius: $radius-sm;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: $space-sm;
+
+    &--easy {
+      background: rgba($color-success, 0.2);
+      color: $color-success;
+    }
+
+    &--medium {
+      background: rgba($color-warning, 0.2);
+      color: $color-warning;
+    }
+
+    &--hard {
+      background: rgba($color-error, 0.2);
+      color: $color-error;
+    }
+  }
+
+  &__title {
+    margin: 0 0 $space-sm;
+    font-size: $text-base;
+    font-weight: 600;
+  }
+
+  &__description {
+    margin: 0;
+    font-size: $text-sm;
+    color: $color-text-muted;
+    line-height: 1.4;
+  }
+
+  &__due {
+    margin: $space-sm 0 0;
+    font-size: $text-sm;
+    color: $color-text-muted;
+  }
+}

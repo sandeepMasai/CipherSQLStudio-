@@ -1,0 +1,145 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.attempt {
+  max-width: 64rem;
+  margin: 0 auto;
+
+  &--loading,
+  &--error {
+    text-align: center;
+    padding: $space-xl;
+  }
+
+  &__nav {
+    margin-bottom: $space-lg;
+  }
+
+  &__back {
+    display: inline-block;
+    margin-bottom: $space-sm;
+    color: $color-accent;
+    text-decoration: none;
+    font-size: $text-sm;
+    @include touch-target;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $text-lg;
+    font-weight: 600;
+
+    @include respond-to('sm') {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__due {
+    margin: $space-xs 0 0;
+    font-size: $text-sm;
+    color: $color-text-muted;
+  }
+
+  &__section {
+    margin-bottom: $space-lg;
+
+    &--question,
+    &--sample {
+      @include respond-to('md') {
+        margin-bottom: $space-xl;
+      }
+    }
+  }
+
+  &__question-text {
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+    margin-top: $space-md;
+  }
+
+  &__btn {
+    @include touch-target;
+    padding: $space-sm $space-lg;
+    border-radius: $radius-md;
+    font-size: $text-base;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+
+    &--primary {
+      background: $color-accent;
+      color: #fff;
+      border-color: $color-accent;
+
+      &:hover:not(:disabled) {
+        filter: brightness(1.1);
+      }
+    }
+
+    &--secondary {
+      background: $color-surface-alt;
+      color: $color-text;
+      border-color: $color-border;
+
+      &:hover:not(:disabled) {
+        border-color: $color-accent;
+        color: $color-accent;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__error {
+    color: $color-error;
+    font-family: $font-mono;
+    font-size: $text-sm;
+  }
+
+  &__muted {
+    color: $color-text-muted;
+    margin: 0;
+    font-size: $text-sm;
+  }
+
+  &__message {
+    margin: 0;
+    color: $color-text-muted;
+
+    &--error {
+      color: $color-error;
+    }
+  }
+}
+
+.card {
+  @include card;
+
+  &__heading {
+    margin: 0 0 $space-md;
+    font-size: $text-base;
+    font-weight: 600;
+  }
+
+  &__body {
+    margin: 0;
+  }
+
+  &--hint {
+    border-left: 4px solid $color-warning;
+  }
+}

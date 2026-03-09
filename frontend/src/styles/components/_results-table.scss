@@ -1,0 +1,39 @@
+@use '../variables' as *;
+
+.results-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $text-sm;
+
+  &__th,
+  &__td {
+    padding: $space-sm $space-md;
+    text-align: left;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__th {
+    font-weight: 600;
+    background: $color-surface-alt;
+    white-space: nowrap;
+  }
+
+  &__tr:last-child &__td {
+    border-bottom: none;
+  }
+
+  &__td {
+    font-family: $font-mono;
+  }
+
+  &__meta {
+    margin: $space-sm 0 0;
+    font-size: $text-sm;
+    color: $color-text-muted;
+  }
+}

@@ -1,0 +1,123 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.navbar {
+  padding: $space-md $space-lg;
+  border-bottom: 1px solid $color-border;
+  background: $color-surface;
+
+  &__inner {
+    max-width: 75rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $space-md;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-sm;
+    font-size: $text-lg;
+    font-weight: 600;
+    color: $color-text;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__brand-icon {
+    color: $color-accent;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    flex-wrap: wrap;
+  }
+
+  &__link {
+    color: $color-text-muted;
+    text-decoration: none;
+    font-size: $text-sm;
+    @include touch-target;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__loading {
+    color: $color-text-muted;
+    font-size: $text-sm;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+  }
+
+  &__name {
+    font-size: $text-sm;
+    color: $color-text-muted;
+
+    @include respond-to('sm') {
+      margin-right: $space-sm;
+    }
+  }
+
+  &__auth {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+  }
+
+  &__btn {
+    @include touch-target;
+    padding: $space-sm $space-md;
+    font-size: $text-sm;
+    font-weight: 500;
+    border-radius: $radius-md;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+
+    &--outline {
+      color: $color-text;
+      background: transparent;
+      border-color: $color-border;
+
+      &:hover {
+        border-color: $color-accent;
+        color: $color-accent;
+      }
+    }
+
+    &--primary {
+      color: #fff;
+      background: $color-accent;
+      border-color: $color-accent;
+
+      &:hover {
+        filter: brightness(1.1);
+      }
+    }
+
+    &--logout {
+      color: $color-text-muted;
+      background: transparent;
+      font: inherit;
+
+      &:hover {
+        color: $color-error;
+      }
+    }
+  }
+}
